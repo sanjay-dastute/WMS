@@ -17,6 +17,9 @@ app.use(express.json());
 app.use(cors());
 app.use(helmet());
 
+// Internal Auth Middleware
+app.use(require('./middleware/internalAuth'));
+
 // Routes
 app.use('/api/inbound', inboundRoutes);
 

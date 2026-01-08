@@ -4,6 +4,8 @@ const axios = require('axios');
 // Internal Service URLs
 const INVENTORY_SERVICE_URL = 'http://inventory-service:4002/api/inventory';
 
+const { publishToQueue } = require('../utils/messageQueue');
+
 // --- ORDER MANAGEMENT ---
 const createOrder = async (req, res) => {
     try {
@@ -13,11 +15,16 @@ const createOrder = async (req, res) => {
         const order = await Order.create({
             ...req.body,
             orderNumber,
+            status: 'PENDING_RESERVATION', // Start Saga
             tenantId: req.headers['x-tenant-id']
         });
 
-        // Trigger Allocation automatically? Or Manual?
-        // Let's do it manually via a separate call for now to demonstrate the flow.
+        // Start Saga: Publish Event
+        await publishToQueue('inventory_service', 'order.created', {
+            orderId: order._id,
+            items: order.items,
+            tenantId: order.tenantId
+        });
 
         res.status(201).json(order);
     } catch (error) {

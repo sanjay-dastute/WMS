@@ -56,8 +56,10 @@ services:
     environment:
       - RABBITMQ_URL=amqp://rabbitmq
       - MONGO_URL=mongodb://root:password@mongodb:27017
+      - INTERNAL_API_KEY=super_secure_internal_key_2026
     networks:
       - wms-network
+
 
   # Microservices
   auth-service:
@@ -72,6 +74,7 @@ services:
       - PORT=4001
       - MONGO_URL=mongodb://root:password@mongodb:27017/wms
       - JWT_SECRET=dev_secret_123
+      - INTERNAL_API_KEY=super_secure_internal_key_2026
     networks:
       - wms-network
 
@@ -86,6 +89,7 @@ services:
     environment:
       - PORT=4002
       - MONGO_URL=mongodb://root:password@mongodb:27017/wms
+      - INTERNAL_API_KEY=super_secure_internal_key_2026
     networks:
       - wms-network
 
@@ -100,6 +104,7 @@ services:
     environment:
       - PORT=4004
       - MONGO_URL=mongodb://root:password@mongodb:27017/wms
+      - INTERNAL_API_KEY=super_secure_internal_key_2026
     networks:
       - wms-network
 
@@ -114,6 +119,7 @@ services:
     environment:
       - PORT=4003
       - MONGO_URL=mongodb://root:password@mongodb:27017/wms
+      - INTERNAL_API_KEY=super_secure_internal_key_2026
     networks:
       - wms-network
 
@@ -128,6 +134,7 @@ services:
     environment:
       - PORT=4005
       - MONGO_URL=mongodb://root:password@mongodb:27017/wms
+      - INTERNAL_API_KEY=super_secure_internal_key_2026
     networks:
       - wms-network
 
@@ -142,6 +149,7 @@ services:
     environment:
       - PORT=4006
       - MONGO_URL=mongodb://root:password@mongodb:27017/wms
+      - INTERNAL_API_KEY=super_secure_internal_key_2026
     networks:
       - wms-network
 
@@ -156,6 +164,7 @@ services:
     environment:
       - PORT=4007
       - MONGO_URL=mongodb://root:password@mongodb:27017/wms
+      - INTERNAL_API_KEY=super_secure_internal_key_2026
     networks:
       - wms-network
 
@@ -170,6 +179,8 @@ services:
     environment:
       - PORT=4008
       - MONGO_URL=mongodb://root:password@mongodb:27017/wms
+      - INTERNAL_API_KEY=super_secure_internal_key_2026
+      - MQTT_URL=mqtt://rabbitmq:1883
     networks:
       - wms-network
 
@@ -184,6 +195,7 @@ services:
     environment:
       - PORT=4009
       - MONGO_URL=mongodb://root:password@mongodb:27017/wms
+      - INTERNAL_API_KEY=super_secure_internal_key_2026
     networks:
       - wms-network
 
@@ -198,6 +210,7 @@ services:
     environment:
       - PORT=4010
       - MONGO_URL=mongodb://root:password@mongodb:27017/wms
+      - INTERNAL_API_KEY=super_secure_internal_key_2026
     networks:
       - wms-network
 
@@ -212,6 +225,7 @@ services:
     environment:
       - PORT=4011
       - MONGO_URL=mongodb://root:password@mongodb:27017/wms
+      - INTERNAL_API_KEY=super_secure_internal_key_2026
     networks:
       - wms-network
 
@@ -226,6 +240,7 @@ services:
     environment:
       - PORT=4012
       - MONGO_URL=mongodb://root:password@mongodb:27017/wms
+      - INTERNAL_API_KEY=super_secure_internal_key_2026
     networks:
       - wms-network
 

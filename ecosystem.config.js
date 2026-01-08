@@ -23,7 +23,8 @@ module.exports = {
                 ANALYTICS_SERVICE_URL: "http://localhost:4009",
                 INTEGRATION_SERVICE_URL: "http://localhost:4010",
                 ADMIN_SERVICE_URL: "http://localhost:4011",
-                AUDIT_SERVICE_URL: "http://localhost:4012"
+                AUDIT_SERVICE_URL: "http://localhost:4012",
+                INTERNAL_API_KEY: "super_secure_internal_key_2026"
             }
         },
 
@@ -31,62 +32,62 @@ module.exports = {
         {
             name: "wms-auth",
             script: "./backend/auth/src/index.js",
-            env: { PORT: 4001, MONGO_URL: "mongodb://localhost:27017/wms", JWT_SECRET: "prod_secret_123" }
+            env: { PORT: 4001, MONGO_URL: "mongodb://localhost:27017/wms", JWT_SECRET: "prod_secret_123", INTERNAL_API_KEY: "super_secure_internal_key_2026" }
         },
         {
             name: "wms-inventory",
             script: "./backend/inventory/src/index.js",
-            env: { PORT: 4002, MONGO_URL: "mongodb://localhost:27017/wms", RABBITMQ_URL: "amqp://localhost" }
+            env: { PORT: 4002, MONGO_URL: "mongodb://localhost:27017/wms", RABBITMQ_URL: "amqp://localhost", INTERNAL_API_KEY: "super_secure_internal_key_2026" }
         },
         {
             name: "wms-orders",
             script: "./backend/orders/src/index.js",
-            env: { PORT: 4003, MONGO_URL: "mongodb://localhost:27017/wms", RABBITMQ_URL: "amqp://localhost" }
+            env: { PORT: 4003, MONGO_URL: "mongodb://localhost:27017/wms", RABBITMQ_URL: "amqp://localhost", INTERNAL_API_KEY: "super_secure_internal_key_2026" }
         },
         {
             name: "wms-inbound",
             script: "./backend/inbound/src/index.js",
-            env: { PORT: 4004, MONGO_URL: "mongodb://localhost:27017/wms" }
+            env: { PORT: 4004, MONGO_URL: "mongodb://localhost:27017/wms", INTERNAL_API_KEY: "super_secure_internal_key_2026" }
         },
         {
             name: "wms-picking",
             script: "./backend/picking/src/index.js",
-            env: { PORT: 4005, MONGO_URL: "mongodb://localhost:27017/wms" }
+            env: { PORT: 4005, MONGO_URL: "mongodb://localhost:27017/wms", INTERNAL_API_KEY: "super_secure_internal_key_2026" }
         },
         {
             name: "wms-returns",
             script: "./backend/returns/src/index.js",
-            env: { PORT: 4006, MONGO_URL: "mongodb://localhost:27017/wms" }
+            env: { PORT: 4006, MONGO_URL: "mongodb://localhost:27017/wms", INTERNAL_API_KEY: "super_secure_internal_key_2026" }
         },
         {
             name: "wms-labor",
             script: "./backend/labor/src/index.js",
-            env: { PORT: 4007, MONGO_URL: "mongodb://localhost:27017/wms" }
+            env: { PORT: 4007, MONGO_URL: "mongodb://localhost:27017/wms", INTERNAL_API_KEY: "super_secure_internal_key_2026" }
         },
         {
             name: "wms-automation",
             script: "./backend/automation/src/index.js",
-            env: { PORT: 4008, MONGO_URL: "mongodb://localhost:27017/wms" }
+            env: { PORT: 4008, MONGO_URL: "mongodb://localhost:27017/wms", INTERNAL_API_KEY: "super_secure_internal_key_2026", MQTT_URL: "mqtt://localhost:1883" }
         },
         {
             name: "wms-analytics",
             script: "./backend/analytics/src/index.js",
-            env: { PORT: 4009, MONGO_URL: "mongodb://localhost:27017/wms" }
+            env: { PORT: 4009, MONGO_URL: "mongodb://localhost:27017/wms", INTERNAL_API_KEY: "super_secure_internal_key_2026" }
         },
         {
             name: "wms-integration",
             script: "./backend/integration/src/index.js",
-            env: { PORT: 4010, MONGO_URL: "mongodb://localhost:27017/wms" }
+            env: { PORT: 4010, MONGO_URL: "mongodb://localhost:27017/wms", INTERNAL_API_KEY: "super_secure_internal_key_2026" }
         },
         {
             name: "wms-admin",
             script: "./backend/admin/src/index.js",
-            env: { PORT: 4011, MONGO_URL: "mongodb://localhost:27017/wms" }
+            env: { PORT: 4011, MONGO_URL: "mongodb://localhost:27017/wms", INTERNAL_API_KEY: "super_secure_internal_key_2026" }
         },
         {
             name: "wms-audit",
             script: "./backend/audit/src/index.js",
-            env: { PORT: 4012, MONGO_URL: "mongodb://localhost:27017/wms" }
+            env: { PORT: 4012, MONGO_URL: "mongodb://localhost:27017/wms", INTERNAL_API_KEY: "super_secure_internal_key_2026" }
         },
 
         // --- FRONTEND (Static Serve) ---

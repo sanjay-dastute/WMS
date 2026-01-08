@@ -1,4 +1,5 @@
 const { Robot, RobotTask } = require('../models/Automation');
+const { publishCommand } = require('../utils/mqtt');
 
 // --- FLEET MANAGEMENT ---
 const registerRobot = async (req, res) => {
@@ -65,6 +66,14 @@ const createTask = async (req, res) => {
             idleRobot.status = 'Busy';
             idleRobot.currentTaskId = task.taskId;
             await idleRobot.save();
+
+            // Send MQTT Command
+            publishCommand(idleRobot.robotId, {
+                type: 'TASK_ASSIGNED',
+                taskId: task.taskId,
+                location: task.location, // Assuming task has location
+                priority: task.priority
+            });
         }
 
         res.status(201).json(task);

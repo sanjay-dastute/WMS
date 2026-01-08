@@ -6,7 +6,9 @@ const fs = require('fs');
 // --- CONFIGURATION ---
 const MONGO_LOCAL = 'mongodb://localhost:27017/wms';
 const RABBITMQ_LOCAL = 'amqp://localhost';
+const MQTT_LOCAL = 'mqtt://localhost:1883';
 const JWT_SECRET = 'dev_secret_123';
+const INTERNAL_API_KEY = 'super_secure_internal_key_2026';
 
 const SERVICES = [
     { name: 'auth', port: 4001, path: 'backend/auth' },
@@ -66,7 +68,9 @@ SERVICES.forEach((svc, index) => {
         PORT: svc.port,
         MONGO_URL: MONGO_LOCAL,
         RABBITMQ_URL: RABBITMQ_LOCAL,
-        JWT_SECRET: JWT_SECRET
+        MQTT_URL: MQTT_LOCAL,
+        JWT_SECRET: JWT_SECRET,
+        INTERNAL_API_KEY: INTERNAL_API_KEY
     };
 
     if (svc.isGateway) {
