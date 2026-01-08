@@ -1,0 +1,238 @@
+version: '3.8'
+
+services:
+  # Core Infrastructure
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"   # AMQP
+      - "15672:15672" # Management UI
+    networks:
+      - wms-network
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+
+  mongodb:
+    image: mongo:6.0
+    ports:
+      - "27017:27017" # Main DB
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: password
+    networks:
+      - wms-network
+    volumes:
+      - mongo_data:/data/db
+
+  redis:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
+    networks:
+      - wms-network
+
+  # API Gateway (Entry Point)
+  gateway:
+    build:
+      context: ./backend/gateway
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    depends_on:
+      - rabbitmq
+      - mongodb
+      - auth-service
+      - inventory-service
+      - inbound-service
+      - orders-service
+      - picking-service
+      - returns-service
+      - labor-service
+      - automation-service
+      - analytics-service
+      - integration-service
+      - admin-service
+      - audit-service
+    environment:
+      - RABBITMQ_URL=amqp://rabbitmq
+      - MONGO_URL=mongodb://root:password@mongodb:27017
+    networks:
+      - wms-network
+
+  # Microservices
+  auth-service:
+    build:
+      context: ./backend/auth
+      dockerfile: Dockerfile
+    ports:
+      - "4001:4001"
+    depends_on:
+      - mongodb
+    environment:
+      - PORT=4001
+      - MONGO_URL=mongodb://root:password@mongodb:27017/wms
+      - JWT_SECRET=dev_secret_123
+    networks:
+      - wms-network
+
+  inventory-service:
+    build:
+      context: ./backend/inventory
+      dockerfile: Dockerfile
+    ports:
+      - "4002:4002"
+    depends_on:
+      - mongodb
+    environment:
+      - PORT=4002
+      - MONGO_URL=mongodb://root:password@mongodb:27017/wms
+    networks:
+      - wms-network
+
+  inbound-service:
+    build:
+      context: ./backend/inbound
+      dockerfile: Dockerfile
+    ports:
+      - "4004:4004"
+    depends_on:
+      - mongodb
+    environment:
+      - PORT=4004
+      - MONGO_URL=mongodb://root:password@mongodb:27017/wms
+    networks:
+      - wms-network
+
+  orders-service:
+    build:
+      context: ./backend/orders
+      dockerfile: Dockerfile
+    ports:
+      - "4003:4003"
+    depends_on:
+      - mongodb
+    environment:
+      - PORT=4003
+      - MONGO_URL=mongodb://root:password@mongodb:27017/wms
+    networks:
+      - wms-network
+
+  picking-service:
+    build:
+      context: ./backend/picking
+      dockerfile: Dockerfile
+    ports:
+      - "4005:4005"
+    depends_on:
+      - mongodb
+    environment:
+      - PORT=4005
+      - MONGO_URL=mongodb://root:password@mongodb:27017/wms
+    networks:
+      - wms-network
+
+  returns-service:
+    build:
+      context: ./backend/returns
+      dockerfile: Dockerfile
+    ports:
+      - "4006:4006"
+    depends_on:
+      - mongodb
+    environment:
+      - PORT=4006
+      - MONGO_URL=mongodb://root:password@mongodb:27017/wms
+    networks:
+      - wms-network
+
+  labor-service:
+    build:
+      context: ./backend/labor
+      dockerfile: Dockerfile
+    ports:
+      - "4007:4007"
+    depends_on:
+      - mongodb
+    environment:
+      - PORT=4007
+      - MONGO_URL=mongodb://root:password@mongodb:27017/wms
+    networks:
+      - wms-network
+
+  automation-service:
+    build:
+      context: ./backend/automation
+      dockerfile: Dockerfile
+    ports:
+      - "4008:4008"
+    depends_on:
+      - mongodb
+    environment:
+      - PORT=4008
+      - MONGO_URL=mongodb://root:password@mongodb:27017/wms
+    networks:
+      - wms-network
+
+  analytics-service:
+    build:
+      context: ./backend/analytics
+      dockerfile: Dockerfile
+    ports:
+      - "4009:4009"
+    depends_on:
+      - mongodb
+    environment:
+      - PORT=4009
+      - MONGO_URL=mongodb://root:password@mongodb:27017/wms
+    networks:
+      - wms-network
+
+  integration-service:
+    build:
+      context: ./backend/integration
+      dockerfile: Dockerfile
+    ports:
+      - "4010:4010"
+    depends_on:
+      - mongodb
+    environment:
+      - PORT=4010
+      - MONGO_URL=mongodb://root:password@mongodb:27017/wms
+    networks:
+      - wms-network
+
+  admin-service:
+    build:
+      context: ./backend/admin
+      dockerfile: Dockerfile
+    ports:
+      - "4011:4011"
+    depends_on:
+      - mongodb
+    environment:
+      - PORT=4011
+      - MONGO_URL=mongodb://root:password@mongodb:27017/wms
+    networks:
+      - wms-network
+
+  audit-service:
+    build:
+      context: ./backend/audit
+      dockerfile: Dockerfile
+    ports:
+      - "4012:4012"
+    depends_on:
+      - mongodb
+    environment:
+      - PORT=4012
+      - MONGO_URL=mongodb://root:password@mongodb:27017/wms
+    networks:
+      - wms-network
+
+networks:
+  wms-network:
+    driver: bridge
+
+volumes:
+  mongo_data:
+  rabbitmq_data:

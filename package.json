@@ -1,0 +1,17 @@
+{
+    "name": "wms-monorepo-root",
+    "version": "1.0.0",
+    "description": "Warehouse Management System (Microservices Suite)",
+    "scripts": {
+        "setup": "node install-all.js",
+        "start:local": "node start-local.js",
+        "seed": "node backend/scripts/seeder/seed.js",
+        "docker:up": "docker-compose up --build",
+        "docker:down": "docker-compose down"
+    },
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "concurrently": "^8.2.2"
+    }
+}
