@@ -13,7 +13,7 @@
         "express": "^4.18.2",
         "helmet": "^7.1.0",
         "jsonwebtoken": "^9.0.2",
-        "mongoose": "^7.6.3",
+        "mongoose": "^7.8.9",
         "zod": "^4.3.5"
     },
     "devDependencies": {
